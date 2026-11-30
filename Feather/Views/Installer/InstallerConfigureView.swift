@@ -1,4 +1,5 @@
 import CoreData
+import NimbleViews
 import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
