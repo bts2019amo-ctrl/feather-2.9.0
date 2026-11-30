@@ -4,6 +4,7 @@ import SwiftUI
 import UIKit
 
 struct InstallerHomeView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var background = InstallerBackgroundPlayer()
     @State private var activeSheet: InstallerSheet?
 
@@ -20,9 +21,9 @@ struct InstallerHomeView: View {
 
             LinearGradient(
                 stops: [
-                    .init(color: Color(red: 0.07, green: 0.035, blue: 0.11).opacity(0.60), location: 0),
-                    .init(color: Color(red: 0.12, green: 0.045, blue: 0.17).opacity(0.56), location: 0.48),
-                    .init(color: Color(red: 0.055, green: 0.025, blue: 0.09).opacity(0.88), location: 1)
+                    .init(color: Color(red: 0.07, green: 0.035, blue: 0.11).opacity(0.43), location: 0),
+                    .init(color: Color(red: 0.12, green: 0.045, blue: 0.17).opacity(0.39), location: 0.48),
+                    .init(color: Color(red: 0.055, green: 0.025, blue: 0.09).opacity(0.68), location: 1)
                 ],
                 startPoint: .top,
                 endPoint: .bottom
@@ -53,7 +54,7 @@ struct InstallerHomeView: View {
                             .foregroundStyle(.white)
                     }
 
-                    Text("Installer")
+                    Text("Lopfinder")
                         .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                         .shadow(color: .black.opacity(0.3), radius: 12, y: 4)
@@ -113,7 +114,13 @@ struct InstallerHomeView: View {
         .background(Color.black)
         .preferredColorScheme(.dark)
         .onAppear { background.play() }
-        .onDisappear { background.pause() }
+        .onChange(of: scenePhase) { phase in
+            if phase == .active {
+                background.play()
+            } else {
+                background.pause()
+            }
+        }
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .configure:
@@ -121,6 +128,7 @@ struct InstallerHomeView: View {
                     .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
                     .preferredColorScheme(.dark)
+                    .modifier(ClearConfigureSheetBackground())
             case .install(let app):
                 InstallPreviewView(app: app.base)
                     .presentationDetents([.height(200)])
@@ -132,6 +140,42 @@ struct InstallerHomeView: View {
                 guard let latest = signedApps.first else { return }
                 activeSheet = .install(AnyApp(base: latest))
             }
+        }
+    }
+}
+
+private struct ClearConfigureSheetBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 16.4, *) {
+            content.presentationBackground(.clear)
+        } else {
+            content.background(ClearConfigureSheetBridge().allowsHitTesting(false))
+        }
+    }
+}
+
+private struct ClearConfigureSheetBridge: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView(frame: .zero)
+        view.backgroundColor = .clear
+        view.isOpaque = false
+        DispatchQueue.main.async { Self.clearAncestors(of: view) }
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        uiView.backgroundColor = .clear
+        uiView.isOpaque = false
+        DispatchQueue.main.async { Self.clearAncestors(of: uiView) }
+    }
+
+    private static func clearAncestors(of view: UIView) {
+        var ancestor = view.superview
+        for _ in 0..<8 {
+            guard let current = ancestor else { break }
+            current.backgroundColor = .clear
+            current.isOpaque = false
+            ancestor = current.superview
         }
     }
 }

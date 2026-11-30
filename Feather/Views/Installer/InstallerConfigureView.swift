@@ -143,9 +143,11 @@ struct InstallerConfigureView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 22)
             }
-            .background(Color(uiColor: .systemGroupedBackground))
+            .scrollContentBackground(.hidden)
+            .background(Color.clear)
             .navigationTitle("Configurar e Instalar")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Cancelar") { dismiss() }
@@ -184,7 +186,11 @@ struct InstallerConfigureView: View {
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
                 .padding(.bottom, 10)
-                .background(.ultraThinMaterial)
+                .background {
+                    Rectangle()
+                        .fill(.ultraThinMaterial)
+                        .overlay(Color.black.opacity(0.22))
+                }
             }
             .sheet(isPresented: $isChoosingIPA) {
                 FileImporterRepresentableView(
@@ -245,7 +251,14 @@ struct InstallerConfigureView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(.ultraThinMaterial)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .fill(Color.black.opacity(0.18))
+                }
+        }
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(.white.opacity(0.06), lineWidth: 1))
     }
 
@@ -315,7 +328,7 @@ struct InstallerConfigureView: View {
             p12URL: p12URL,
             provisionURL: provisionURL,
             p12Password: p12Password,
-            certificateName: "Installer"
+            certificateName: "Lopfinder"
         ) { error in
             guard error == nil else {
                 isPreparing = false
