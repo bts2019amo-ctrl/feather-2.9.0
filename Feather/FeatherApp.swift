@@ -32,14 +32,10 @@ struct FeatherApp: App {
 	var body: some Scene {
 		WindowGroup {
 			ZStack {
-				VStack {
-					DownloadHeaderView(downloadManager: downloadManager)
-						.transition(.move(edge: .top).combined(with: .opacity))
-					VariedTabbarView()
-						.environment(\.managedObjectContext, storage.context)
-						.onOpenURL(perform: _handleURL)
-						.transition(.move(edge: .top).combined(with: .opacity))
-				}
+				InstallerHomeView()
+					.environment(\.managedObjectContext, storage.context)
+					.onOpenURL(perform: _handleURL)
+					.transition(.move(edge: .top).combined(with: .opacity))
 				.animation(.smooth, value: downloadManager.manualDownloads.description)
 			}
 			.background(Color.clear)
