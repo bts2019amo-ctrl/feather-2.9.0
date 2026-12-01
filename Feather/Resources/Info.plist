@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>LopfinderRemoteAPIBaseURL</key>
-	<string>$(LOPFINDER_REMOTE_API_BASE_URL)</string>
+	<string>https://lopfinder-remote-ipa-1.onrender.com</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).userTask.*</string>
