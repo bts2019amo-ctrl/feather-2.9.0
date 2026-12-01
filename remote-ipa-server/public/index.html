@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100b1b">
+    <title>Lopfinder · IPA remota</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div>
+          <p class="eyebrow">DISTRIBUIÇÃO PRIVADA</p>
+          <h1>Lopfinder <span>IPA remota</span></h1>
+        </div>
+      </header>
+
+      <section class="card current-card" aria-labelledby="current-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PUBLICAÇÃO ATUAL</p>
+            <h2 id="current-title">IPA disponível</h2>
+          </div>
+          <span class="status-dot" aria-hidden="true"></span>
+        </div>
+        <div id="current-app" class="current-app" aria-live="polite">
+          <p class="muted">Verificando publicação…</p>
+        </div>
+        <a id="download-link" class="download-link" href="/api/latest/ipa" hidden>Baixar IPA publicada</a>
+      </section>
+
+      <section class="card upload-card" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SOMENTE ADMINISTRADOR</p>
+            <h2 id="upload-title">Enviar nova versão</h2>
+          </div>
+          <span class="lock-mark" aria-hidden="true">●</span>
+        </div>
+        <p class="muted">Envie uma IPA já assinada. O primeiro envio define o app autorizado; atualizações precisam manter o mesmo Bundle ID.</p>
+        <form id="upload-form">
+          <label for="upload-token">Token de publicação</label>
+          <input id="upload-token" name="token" type="password" autocomplete="current-password" required minlength="32" placeholder="Cole aqui o token configurado no Render">
+
+          <label for="ipa-file">Arquivo IPA</label>
+          <input id="ipa-file" name="ipa" type="file" accept=".ipa,application/octet-stream" required>
+          <p class="field-hint">Máximo: 450 MiB. Não envie arquivos P12 nem chaves privadas.</p>
+
+          <button id="upload-button" type="submit">
+            <span>Publicar IPA</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p id="upload-status" class="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer>
+        <span>Entrega por HTTPS</span>
+        <span>·</span>
+        <span>O token de publicação não é incorporado ao app</span>
+      </footer>
+    </main>
+  </body>
+</html>

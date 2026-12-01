@@ -21,21 +21,27 @@ extension Storage {
 		
 		completion: @escaping (Error?) -> Void
 	) {
-		let generator = UIImpactFeedbackGenerator(style: .light)
-		
-		let new = Imported(context: context)
-		
-		new.uuid = uuid
-		new.source = source
-		new.date = Date()
-		// could possibly be nil, but thats fine.
-		new.identifier = appIdentifier
-		new.name = appName
-		new.icon = appIcon
-		new.version = appVersion
-		
-		saveContext()
-		generator.impactOccurred()
-		completion(nil)
+		let context = self.context
+		context.performAndWait {
+			let generator = UIImpactFeedbackGenerator(style: .light)
+			let new = Imported(context: context)
+			new.uuid = uuid
+			new.source = source
+			new.date = Date()
+			// could possibly be nil, but thats fine.
+			new.identifier = appIdentifier
+			new.name = appName
+			new.icon = appIcon
+			new.version = appVersion
+
+			do {
+				if context.hasChanges { try context.save() }
+				generator.impactOccurred()
+				completion(nil)
+			} catch {
+				context.delete(new)
+				completion(error)
+			}
+		}
 	}
 }

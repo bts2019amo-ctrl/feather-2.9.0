@@ -1,5 +1,4 @@
 import AVFoundation
-import CoreData
 import SwiftUI
 import UIKit
 
@@ -7,12 +6,6 @@ struct InstallerHomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var background = InstallerBackgroundPlayer()
     @State private var activeSheet: InstallerSheet?
-
-    @FetchRequest(
-        entity: Signed.entity(),
-        sortDescriptors: [NSSortDescriptor(keyPath: \Signed.date, ascending: false)],
-        animation: .snappy
-    ) private var signedApps: FetchedResults<Signed>
 
     var body: some View {
         ZStack {
@@ -59,14 +52,14 @@ struct InstallerHomeView: View {
                         .foregroundStyle(.white)
                         .shadow(color: .black.opacity(0.3), radius: 12, y: 4)
 
-                    Text("Assinador e instalador de IPA")
+                    Text("Instalador da IPA Lopfinder")
                         .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(.white.opacity(0.76))
                 }
 
                 Spacer(minLength: 30)
 
-                Label("Toque em Instalar para selecionar arquivos", systemImage: "info.circle")
+                Label("Instale a IPA oficial publicada pelo Lopfinder", systemImage: "info.circle")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.white.opacity(0.88))
                     .padding(.horizontal, 17)
@@ -124,7 +117,9 @@ struct InstallerHomeView: View {
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .configure:
-                InstallerConfigureView()
+                InstallerConfigureView { app in
+                    activeSheet = .install(AnyApp(base: app))
+                }
                     .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
                     .preferredColorScheme(.dark)
@@ -133,12 +128,6 @@ struct InstallerHomeView: View {
                 InstallPreviewView(app: app.base)
                     .presentationDetents([.height(200)])
                     .presentationDragIndicator(.visible)
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: Notification.Name("Feather.installApp"))) { _ in
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) {
-                guard let latest = signedApps.first else { return }
-                activeSheet = .install(AnyApp(base: latest))
             }
         }
     }
