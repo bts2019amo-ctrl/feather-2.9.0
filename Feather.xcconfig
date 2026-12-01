@@ -5,10 +5,10 @@
 //  Created by samsam on 2/5/26.
 //
 
-FEATHER_PROJECT_VERSION=2.9.3
+FEATHER_PROJECT_VERSION=2.9.4
 FEATHER_PRODUCT_BUNDLE_IDENTIFIER=thewonderofyou.lopFinder
 FEATHER_DISAMBIGUATOR=${DEVELOPMENT_TEAM}
-INFOPLIST_KEY_LopfinderRemoteAPIBaseURL = https://lopfinder-remote-ipa-1.onrender.com
+LOPFINDER_REMOTE_API_BASE_URL = https://lopfinder-remote-ipa-1.onrender.com
 
 AD_HOC_CODE_SIGNING_ALLOWED = YES
 
